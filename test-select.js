@@ -1,8 +1,8 @@
 const { createClient } = require('@supabase/supabase-js');
 
 const supabase = createClient(
-  'https://ixvzczhhopwucuiwzwpv.supabase.co',
-  'sb_publishable_Qkp8hQXFR6WZVFgd78_SnA_R5hsoez2' // anon key
+  'https://ubracvqzdjblgkfijubc.supabase.co',
+  'sb_publishable_HvT3SJafO8lTCOd4B7NK0Q_2cOubcg6' // anon key
 );
 
 async function testSelect() {

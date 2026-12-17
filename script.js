@@ -53,8 +53,8 @@ const STAGE_LABELS = {invited:'Invited',submitted:'Application Filled',under_rev
 
 /* ─── in-memory DB (source of truth within this session) ─ */
 /* ─── Supabase Configuration ────────────────────────── */
-const SUPABASE_URL = "https://ixvzczhhopwucuiwzwpv.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_Qkp8hQXFR6WZVFgd78_SnA_R5hsoez2";
+const SUPABASE_URL = "https://ubracvqzdjblgkfijubc.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_HvT3SJafO8lTCOd4B7NK0Q_2cOubcg6";
 const supa = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const DB = {
