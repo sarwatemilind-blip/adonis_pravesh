@@ -706,13 +706,13 @@ function renderManagerDashboard(){
   const mine=DB.index.filter(c=>c.managerId===SESSION.managerId);
   
   const awaiting = DB.index.filter(c => {
+    if (myDesig === 'VP'  && c.status === 'pending_vp') return true;
     if (!c.managerId) return false;
     const chain = getApprovalChain(c.managerId);
     if (!chain.includes(SESSION.managerId)) return false;
     
     if (myDesig === 'RSM' && c.status === 'pending_rsm') return true;
     if (myDesig === 'ZSM' && c.status === 'pending_zsm') return true;
-    if (myDesig === 'VP'  && c.status === 'pending_vp') return true;
     
     return false;
   });
@@ -3485,7 +3485,7 @@ window.renderManagerDetail = function() {
                        (myDesig === 'ZSM' && r.status === 'pending_zsm') || 
                        (myDesig === 'VP'  && r.status === 'pending_vp');
   
-  if (isAwaitingMe && window.getApprovalChain(r.managerId).includes(SESSION.managerId)) {
+  if (isAwaitingMe && (myDesig === 'VP' || window.getApprovalChain(r.managerId).includes(SESSION.managerId))) {
     actionPanel = `<div class="card card-pad">
       <div class="banner warn">🕒 Awaiting your approval.</div>
       <div class="field" style="margin-top:10px"><label>Decision notes / comments</label><textarea id="mgrNotes"></textarea></div>
